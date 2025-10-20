@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>溧阳非遗傩文化传承</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .mask-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M30,50 Q50,30 70,50 Q50,70 30,50 Z" fill="none" stroke="white" stroke-width="0.5" opacity="0.1"/></svg>');
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        nav {
+            background-color: #4a00e0;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav li {
+            margin: 0 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #4a00e0;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        h3 {
+            color: #6a3093;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-item p {
+            padding: 1rem;
+            background-color: white;
+            margin: 0;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: #4a00e0;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid #4a00e0;
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .left::after {
+            right: -12px;
+        }
+        
+        .right::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+       
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #555;
+            padding-bottom: 0.5rem;
+        }
+        
+        .social-links a {
+            color: white;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+        
+        .copyright {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #555;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            .timeline::before {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .left::after, .right::after {
+                left: 21px;
+            }
+            
+            .right {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="mask-pattern"></div>
+        <div class="header-content">
+            <h1>溧阳非遗傩文化</h1>
+            <p>探索千年傩戏魅力，传承溧阳非物质文化遗产</p>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#about">傩文化简介</a></li>
+            <li><a href="#history">历史渊源</a></li>
+            <li><a href="#features">艺术特色</a></li>
+            <li><a href="#gallery">傩面具展示</a></li>
+            <li><a href="#protection">保护传承</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="about">
+            <h2>傩文化简介</h2>
+            <p>溧阳傩文化是江苏省溧阳市特有的非物质文化遗产，源于古代驱邪祈福的傩祭仪式，已有千年历史。傩戏表演融合了舞蹈、音乐、戏剧等多种艺术形式，以其独特的面具艺术和原始粗犷的表演风格闻名。</p>
+            
+            <div class="video-container">
+                <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=113666041119597&bvid=BV1gQkLYkEiZ&cid=27382975185&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+            </div>
+            
+            <p>溧阳傩戏主要分布在溧阳南部山区，每逢春节、元宵等重要节日，当地村民便会举行傩戏表演，祈求风调雨顺、五谷丰登、人畜平安。2008年，溧阳傩戏被列入江苏省非物质文化遗产名录。</p>
+        </section>
+        
+        <section id="history">
+            <h2>历史渊源</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>先秦时期</h3>
+                        <p>傩文化起源于先秦时期的驱邪仪式，最早可追溯至商周时代的"大傩"祭祀活动。</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>唐宋时期</h3>
+                        <p>傩戏在唐宋时期发展成熟，逐渐从单纯的祭祀仪式演变为兼具娱乐功能的表演艺术。</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>明清时期</h3>
+                        <p>明清时期，傩戏在溧阳地区广泛流传，形成了具有地方特色的表演形式和面具艺术。</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>近现代</h3>
+                        <p>20世纪中期曾一度衰落，改革开放后逐渐恢复，2008年被列入江苏省非物质文化遗产名录。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="features">
+            <h2>艺术特色</h2>
+            <h3>面具艺术</h3>
+            <p>溧阳傩面具是傩戏表演的核心元素，多用柳木雕刻而成，色彩鲜艳，造型夸张。常见的面具有"开山"、"土地"、"判官"等，每个面具都有特定的象征意义。</p>
+            
+            <h3>表演形式</h3>
+            <p>溧阳傩戏表演分为"文傩"和"武傩"两种形式。文傩以唱念为主，武傩则以舞蹈和武打动作为主。表演时伴有锣鼓等打击乐器，节奏鲜明，气氛热烈。</p>
+            
+            <h3>剧目内容</h3>
+            <p>传统剧目多取材于神话传说和历史故事，如《孟姜女》、《目连救母》等，既有驱邪祈福的功能，也有教化民众的作用。</p>
+        </section>
+<script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.10/libs/cn/index.js"></script>
+<script>
+  new CozeWebSDK.WebChatClient({
+    config: {
+      bot_id: '7509764316745285682',
+    },
+    componentProps: {
+      title: 'Coze',
+    },
+    auth: {
+      type: 'token',
+      token: 'pat_fpJSI4RemiCogib5H5HPPAke0R1UqxNAJ4m2Bj07I1mO4FzCPvqsh56QzklidY6q',
+      onRefreshToken: function () {
+        return 'pat_fpJSI4RemiCogib5H5HPPAke0R1UqxNAJ4m2Bj07I1mO4FzCPvqsh56QzklidY6q'
+      }
+    }
+  });
+</script>
+</body>
+</html>
